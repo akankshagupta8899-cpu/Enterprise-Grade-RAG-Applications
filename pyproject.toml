@@ -1,0 +1,65 @@
+
+[project]
+name = "enterprise-grade-rag-applications"
+version = "0.1.0"
+description = "Enterprise Agentic RAG Application"
+readme = "README.md"
+authors = [
+    { name = "Akanksha Gupta", email = "akankshagupta8899@gmail.com" }
+]
+requires-python = ">=3.13"
+
+dependencies = [
+    # Core API and UI
+    "fastapi==0.168.1",
+    "uvicorn[standard]==0.54.0",
+    "streamlit==1.66.1",
+    "python-dotenv==1.2.4",
+    "requests==2.34.2",
+    "nest-asyncio==1.6.0",
+
+    # Gemini embeddings
+    "langchain-google-genai==4.6.0",
+
+    # Vector database and retrieval
+    "qdrant-client==1.20.1",
+    "flashrank==0.2.10",
+
+    # LangChain and agent orchestration
+    "langchain==1.4.7",
+    "langgraph==1.2.19",
+    "langchain-core==1.9.2",
+    "langchain-community==0.4.1",
+    "langchain-groq==1.2.1",
+    "langchain-openai==1.7.3",
+
+    # Data validation
+    "pydantic==2.14.2",
+
+    # Document ingestion
+    "unstructured==0.27.33",
+    "python-pptx==1.0.2",
+    "python-docx==1.2.0",
+    "pypdf==7.4.0",
+    "pdfplumber==0.11.11",
+    "beautifulsoup4==4.15.0",
+
+    # Observability
+    "langsmith==0.14.16",
+    "logfire[fastapi,requests]==6.2.0",
+
+    # Evaluation
+    "ragas==0.4.3",
+    "pandas==3.1.0",
+    "openai==3.3.0",
+
+    # Embedding fallback
+    "sentence-transformers==6.3.0",
+]
+
+[project.scripts]
+enterprise-grade-rag-applications = "enterprise_grade_rag_applications:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
