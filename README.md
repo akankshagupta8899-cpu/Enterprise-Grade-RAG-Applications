@@ -309,4 +309,4 @@ Evaluation results depend on the knowledge base, test samples, model configurati
 [GitHub Profile](https://github.com/akankshagupta8899-cpu)
 
 [Project Repository](https://github.com/akankshagupta8899-cpu/Enterprise-Grade-RAG-Applications)
-
+- LinkedIn: [Akanksha Gupta](https://linkedin.com/in/akanksha-gupta-954615355/)
