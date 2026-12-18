@@ -30,7 +30,7 @@ The goal is to demonstrate practical engineering concepts involved in building r
 - **FastAPI Backend:** Structured API endpoints for query processing.
 - **Streamlit Interface:** Interactive application for asking technical questions.
 - **RAGAS Evaluation:** Six evaluation metrics to assess retrieval and generation quality.
-- **Observability:** Logfire instrumentation for monitoring application execution.
+- **Observability:** Logfire instrumentation for monitoring application execution 
 - **Dependency Management:** Reproducible Python environment using uv.
 
 ## System Architecture
@@ -88,7 +88,7 @@ The goal is to demonstrate practical engineering concepts involved in building r
 | LLM Inference | Groq |
 | Reranking | FlashRank |
 | Evaluation Framework | RAGAS |
-| Observability | Logfire |
+| Observability | Logfire | LangSmith
 | Package Management | uv |
 
 ### 2. Agent Workflow Architecture
