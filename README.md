@@ -284,6 +284,47 @@ Returns an API status message.
 
 Returns a PNG visualization of the LangGraph workflow.
 
+## ☁️ AWS EC2 Deployment
+
+The Enterprise-Grade RAG Application was deployed on **AWS EC2 (Ubuntu 24.04)** in the Mumbai (`ap-south-1`) region.
+
+### Deployment Architecture
+
+- **Frontend:** Streamlit — Port `8501`
+- **Backend:** FastAPI — Port `8000` (localhost only)
+- **Evaluation Dashboard:** RAGAS / Streamlit — Port `8502` (private, manually started)
+- **Process Management:** Linux `systemd` services
+- **Vector Database:** Qdrant Cloud
+- **LLM & Embeddings:** Groq and Google Gemini
+
+### Application Services
+
+The backend and main Streamlit UI are configured as systemd services:
+
+- `rag-backend.service` — FastAPI backend
+- `rag-ui.service` — Streamlit frontend
+
+Both services are enabled to start automatically when the EC2 instance boots.
+
+### Running the Deployment
+
+1. Start the EC2 instance from AWS Console.
+2. Wait until instance status checks pass.
+3. Backend and frontend services start automatically.
+4. Temporarily allow inbound TCP port `8501` from an authorized source for the demo.
+5. Access the application at `http://<EC2-PUBLIC-IP>:8501`.
+6. Remove the temporary inbound rule after the demo.
+7. Stop the EC2 instance when it is no longer needed.
+
+### Security Considerations
+
+- SSH access (port `22`) is restricted to the authorized client IP.
+- FastAPI backend (port `8000`) is not directly exposed publicly.
+- RAGAS dashboard (port `8502`) is not publicly exposed.
+- Streamlit demo access on port `8501` is temporary and should be restricted to trusted users.
+
+**Note:** The EC2 public IPv4 address may change after stopping and restarting the instance. Attached EBS storage may continue to incur charges while the instance is stopped.
+
 ## Security and Data Handling
 
 - Credentials are managed through environment variables.
